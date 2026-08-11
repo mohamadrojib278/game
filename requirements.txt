@@ -1,6 +1,0 @@
-TikTokLive==6.0.1
-pyee==9.0.4
-pygame==2.5.2
-Flask==3.0.0
-Flask-SocketIO==5.3.6
-python-dotenv==1.0.0

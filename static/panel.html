@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Panel</title>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <style>
+        body { font-family: Arial; background: #222; color: #fff; padding: 50px; text-align: center; }
+        button { padding: 15px 30px; font-size: 20px; margin: 10px; cursor: pointer; background: #e94560; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #d03050; }
+    </style>
+</head>
+<body>
+    <h1>🎮 Control Panel (Manual Trigger)</h1>
+    <p>Gunakan tombol ini untuk mengetes game di OBS jika koneksi TikTok terblokir.</p>
+    
+    <button onclick="sendEvent('like')">❤️ Spam Like</button>
+    <button onclick="sendEvent('follow')">➕ Follow</button>
+    <button onclick="sendEvent('gift')">🎁 Send Galaxy</button>
+    <br><br>
+    <button onclick="sendEvent('comment', 'left')">⬅️ Komen "left"</button>
+    <button onclick="sendEvent('comment', 'right')">➡️ Komen "right"</button>
+    <button onclick="sendEvent('comment', 'attack')">⚔️ Komen "attack"</button>
+
+    <script>
+        const socket = io();
+        function sendEvent(type, text='') {
+            socket.emit('test_event', { type: type, text: text });
+        }
+    </script>
+</body>
+</html>
